@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Clarion AI — Fraud Intelligence Dashboard</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#0f1117; font-family:Arial,sans-serif; color:#e0e0e0; }
+  header { padding:24px 32px; border-bottom:1px solid #2a2f4a; display:flex; align-items:center; gap:12px; }
+  .logo { width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;color:#fff; }
+  h1 { font-size:20px; font-weight:700; }
+  h1 span { color:#8b5cf6; }
+  .meta { margin-left:auto; font-size:11px; color:#6b7280; text-align:right; line-height:1.6; }
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; padding:24px 32px 0; }
+  .kpi { background:#1a1f35; border:1px solid #2a2f4a; border-radius:12px; padding:20px 24px; }
+  .kpi-label { font-size:11px; font-weight:600; color:#6b7280; text-transform:uppercase; letter-spacing:.8px; margin-bottom:8px; }
+  .kpi-value { font-size:32px; font-weight:800; line-height:1; }
+  .kpi-sub { font-size:11px; color:#6b7280; margin-top:6px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; padding:16px 32px 32px; }
+  .chart-card { background:#1a1f35; border:1px solid #2a2f4a; border-radius:12px; padding:16px; }
+  .chart-card.full { grid-column:1/-1; }
+  .chart-card h3 { font-size:13px; font-weight:700; margin-bottom:4px; color:#e0e0e0; }
+  .chart-card p { font-size:11px; color:#6b7280; margin-bottom:12px; line-height:1.5; }
+  .badge { display:inline-block; background:rgba(239,68,68,0.15); border:1px solid rgba(239,68,68,0.3); color:#ef4444; font-size:10px; font-weight:600; padding:2px 8px; border-radius:20px; margin-bottom:10px; }
+  footer { text-align:center; padding:16px; font-size:11px; color:#374151; border-top:1px solid #1a1f35; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">C</div>
+  <div>
+    <h1>Clarion <span>AI</span></h1>
+    <div style="font-size:11px;color:#6b7280">Fraud Intelligence Platform</div>
+  </div>
+  <div class="meta">Source: 23,634 real e-commerce transactions · Kaggle Dataset · March 2026</div>
+</header>
+<div class="kpis">
+  <div class="kpi"><div class="kpi-label">Total Transactions</div><div class="kpi-value" style="color:#6366f1">23,634</div><div class="kpi-sub">Analysed by Clarion AI</div></div>
+  <div class="kpi"><div class="kpi-label">Fraud Detected</div><div class="kpi-value" style="color:#ef4444">1,222</div><div class="kpi-sub">Flagged for review</div></div>
+  <div class="kpi"><div class="kpi-label">Overall Fraud Rate</div><div class="kpi-value" style="color:#f97316">5.17%</div><div class="kpi-sub">Across all categories</div></div>
+  <div class="kpi"><div class="kpi-label">New Account Fraud Rate</div><div class="kpi-value" style="color:#ef4444">23%</div><div class="kpi-sub">Accounts &lt;30 days old</div></div>
+</div>
+<div class="grid">
+  <div class="chart-card">
+    <h3>Fraud Rate by Product Category</h3>
+    <p>Clothing has the highest fraud rate at 5.53% — meaning 1 in 18 clothing transactions is fraudulent. Fraud here includes stolen card payments, fake orders, and identity theft. Clarion AI detects these in real time before fulfilment.</p>
+    <span class="badge">Clothing = #1 fraud category</span>
+    <iframe src="chart1_fraud_by_category.html" width="100%" height="360" frameborder="0" scrolling="no"></iframe>
+  </div>
+  <div class="chart-card">
+    <h3>Account Takeover Risk by Account Age</h3>
+    <p>New accounts (under 30 days old) commit fraud at a 23% rate — nearly 8× higher than established customers. This is the clearest signal Clarion AI uses: a brand-new account placing a large order at 2am is a red flag, not a loyal customer.</p>
+    <span class="badge">New accounts: 23% fraud rate</span>
+    <iframe src="chart5_account_takeover.html" width="100%" height="360" frameborder="0" scrolling="no"></iframe>
+  </div>
+  <div class="chart-card full">
+    <h3>Fraud Rate by Hour of Day</h3>
+    <p>Fraud spikes dramatically between midnight and 5am — up to 12.6% fraud rate vs just 2.3% during business hours. Fraudsters operate when human review teams are offline. Clarion AI monitors 24/7 and flags suspicious transactions automatically, even at 3am on a Sunday.</p>
+    <span class="badge">Peak: 12.6% fraud rate at midnight vs 2.3% at noon</span>
+    <iframe src="chart2_fraud_by_hour.html" width="100%" height="360" frameborder="0" scrolling="no"></iframe>
+  </div>
+  <div class="chart-card">
+    <h3>Estimated Fraud Loss by Category (USD)</h3>
+    <p>Using the LexisNexis True Cost of Fraud 2025 multiplier ($4.61 lost per $1 of fraud), clothing generates ~$666K in total fraud losses — factoring in chargebacks, fees, lost inventory, and operational costs. This is what goes undetected without AI.</p>
+    <span class="badge">$4.61 lost per $1 of fraud (LexisNexis 2025)</span>
+    <iframe src="chart3_money_lost.html" width="100%" height="360" frameborder="0" scrolling="no"></iframe>
+  </div>
+  <div class="chart-card">
+    <h3>Fraudulent Return Loss by Category (USD)</h3>
+    <p>9.3% of all returns in fashion are fraudulent (industry midpoint: 6–13%). With a 25% return rate in online clothing, this adds a hidden layer of loss on top of payment fraud. Fraudsters buy, wear, and return — a pattern Clarion AI detects from purchase behaviour signals.</p>
+    <span class="badge">6–13% of apparel returns are fraudulent</span>
+    <iframe src="chart4_return_fraud.html" width="100%" height="360" frameborder="0" scrolling="no"></iframe>
+  </div>
+</div>
+<footer>Clarion AI · Powered by Claude API + LangSmith · EU AI Act Compliant August 2026 · Built for Chleo's Clothing Co.</footer>
+</body>
+</html>
